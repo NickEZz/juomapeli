@@ -1,0 +1,131 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+.Main {
+  text-align: center;        /* Teksti keskelle vaakasuunnassa */
+  margin: 0 auto;            /* Keskittää lohkon (jos kiinteä leveys tai max-width) */
+  max-width: 600px;          /* Esimerkki maksimileveydestä */
+  padding: 16px;             /* Tilaa ympärille */
+}
+.container {
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* Otsikko */
+.Main {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Syötekenttä ja dropdown */
+.input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Pelaajalista */
+.player-list {
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.player-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Painikkeet */
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.btn.small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* Väriluokat */
+.btn-blue {
+  background-color: #3b82f6;
+}
+
+.btn-green {
+  background-color: #10b981;
+}
+
+.btn-red {
+  background-color: #ef4444;
+}
+
+.btn-purple {
+  background-color: #8b5cf6;
+}
+
+/* Teksti */
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.question {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}

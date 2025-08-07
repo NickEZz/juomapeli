@@ -1,7 +1,9 @@
+
 // Juomapeli React-pohja
 // Perustoiminnallisuus: Pelaajien syöttö, kategorian valinta, random kysymykset ilman toistoa
 
 import { useState } from "react";
+import "./App.css";
 import questions from "./questions.json";
 
 export default function App() {
@@ -38,29 +40,44 @@ export default function App() {
     setQuestionsLeft([...questionsLeft]);
     setCurrentPlayerIndex((currentPlayerIndex + 1) % players.length);
   }
+  function removePlayer(index) {
+    const newPlayers = [...players];
+    newPlayers.splice(index, 1);
+    setPlayers(newPlayers);
+  }
+  
 
   return (
-    <div className="p-4 max-w-xl mx-auto">
+    <div className="container">
       {step === "setup" && (
         <>
-          <h1 className="text-2xl font-bold mb-4">Juomapeli</h1>
+          <h1 className="Main">Juomapeli</h1>
 
           <input
             type="text"
             placeholder="Pelaajan nimi"
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
-            className="border p-2 rounded w-full mb-2"
+            className="input"
           />
-          <button onClick={addPlayer} className="bg-blue-500 text-white px-4 py-2 rounded mb-4">
+
+          <button onClick={addPlayer} className="btn btn-blue">
             Lisää pelaaja
           </button>
 
-          <div className="mb-4">
-            <h2 className="font-semibold">Pelaajat:</h2>
+          <div className="player-list">
+            <h2 className="section-title">Pelaajat:</h2>
             <ul>
               {players.map((p, i) => (
-                <li key={i}>{p}</li>
+                <li key={i} className="player-item">
+                  <span>{p}</span>
+                  <button
+                    onClick={() => removePlayer(i)}
+                    className="btn btn-red small"
+                  >
+                    Poista
+                  </button>
+                </li>
               ))}
             </ul>
           </div>
@@ -68,7 +85,7 @@ export default function App() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="border p-2 rounded w-full mb-4"
+            className="input"
           >
             <option value="">Valitse kategoria</option>
             {Object.keys(questions).map((cat) => (
@@ -79,7 +96,7 @@ export default function App() {
           <button
             onClick={startGame}
             disabled={!category || players.length === 0}
-            className="bg-green-500 text-white px-4 py-2 rounded"
+            className="btn btn-green"
           >
             Aloita peli
           </button>
@@ -88,12 +105,9 @@ export default function App() {
 
       {step === "game" && (
         <>
-          <h2 className="text-xl font-bold mb-4">Vuorossa: {players[currentPlayerIndex]}</h2>
-          <p className="text-lg mb-6">{currentQuestion || "Paina seuraava kysymys"}</p>
-          <button
-            onClick={nextTurn}
-            className="bg-purple-500 text-white px-4 py-2 rounded"
-          >
+          <h2 className="subtitle">Vuorossa: {players[currentPlayerIndex]}</h2>
+          <p className="question">{currentQuestion || "Paina seuraava kysymys"}</p>
+          <button onClick={nextTurn} className="btn btn-purple">
             Seuraava kysymys
           </button>
         </>
@@ -101,17 +115,16 @@ export default function App() {
 
       {step === "end" && (
         <>
-          <h2 className="text-xl font-bold mb-4">Peli päättyi!</h2>
+          <h2 className="subtitle">Peli päättyi!</h2>
           <button
             onClick={() => {
               setStep("setup");
-              setPlayers([]);
               setCurrentPlayerIndex(0);
               setCurrentQuestion("");
               setCategory("");
               setQuestionsLeft([]);
             }}
-            className="bg-red-500 text-white px-4 py-2 rounded"
+            className="btn btn-red"
           >
             Pelaa uudestaan
           </button>
