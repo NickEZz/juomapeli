@@ -1,0 +1,122 @@
+// Juomapeli React-pohja
+// Perustoiminnallisuus: Pelaajien syöttö, kategorian valinta, random kysymykset ilman toistoa
+
+import { useState } from "react";
+import questions from "./questions.json";
+
+export default function App() {
+  const [step, setStep] = useState("setup");
+  const [players, setPlayers] = useState([]);
+  const [nameInput, setNameInput] = useState("");
+  const [category, setCategory] = useState("");
+  const [questionsLeft, setQuestionsLeft] = useState([]);
+  const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState("");
+
+  function addPlayer() {
+    if (nameInput.trim()) {
+      setPlayers([...players, nameInput.trim()]);
+      setNameInput("");
+    }
+  }
+
+  function startGame() {
+    if (players.length > 0 && category && questions[category]) {
+      const shuffled = [...questions[category]].sort(() => 0.5 - Math.random());
+      setQuestionsLeft(shuffled);
+      setStep("game");
+    }
+  }
+
+  function nextTurn() {
+    if (questionsLeft.length === 0) {
+      setStep("end");
+      return;
+    }
+    const nextQ = questionsLeft.pop();
+    setCurrentQuestion(nextQ);
+    setQuestionsLeft([...questionsLeft]);
+    setCurrentPlayerIndex((currentPlayerIndex + 1) % players.length);
+  }
+
+  return (
+    <div className="p-4 max-w-xl mx-auto">
+      {step === "setup" && (
+        <>
+          <h1 className="text-2xl font-bold mb-4">Juomapeli</h1>
+
+          <input
+            type="text"
+            placeholder="Pelaajan nimi"
+            value={nameInput}
+            onChange={(e) => setNameInput(e.target.value)}
+            className="border p-2 rounded w-full mb-2"
+          />
+          <button onClick={addPlayer} className="bg-blue-500 text-white px-4 py-2 rounded mb-4">
+            Lisää pelaaja
+          </button>
+
+          <div className="mb-4">
+            <h2 className="font-semibold">Pelaajat:</h2>
+            <ul>
+              {players.map((p, i) => (
+                <li key={i}>{p}</li>
+              ))}
+            </ul>
+          </div>
+
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="border p-2 rounded w-full mb-4"
+          >
+            <option value="">Valitse kategoria</option>
+            {Object.keys(questions).map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+
+          <button
+            onClick={startGame}
+            disabled={!category || players.length === 0}
+            className="bg-green-500 text-white px-4 py-2 rounded"
+          >
+            Aloita peli
+          </button>
+        </>
+      )}
+
+      {step === "game" && (
+        <>
+          <h2 className="text-xl font-bold mb-4">Vuorossa: {players[currentPlayerIndex]}</h2>
+          <p className="text-lg mb-6">{currentQuestion || "Paina seuraava kysymys"}</p>
+          <button
+            onClick={nextTurn}
+            className="bg-purple-500 text-white px-4 py-2 rounded"
+          >
+            Seuraava kysymys
+          </button>
+        </>
+      )}
+
+      {step === "end" && (
+        <>
+          <h2 className="text-xl font-bold mb-4">Peli päättyi!</h2>
+          <button
+            onClick={() => {
+              setStep("setup");
+              setPlayers([]);
+              setCurrentPlayerIndex(0);
+              setCurrentQuestion("");
+              setCategory("");
+              setQuestionsLeft([]);
+            }}
+            className="bg-red-500 text-white px-4 py-2 rounded"
+          >
+            Pelaa uudestaan
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
